@@ -1,0 +1,12 @@
+{
+    "name": "Qr_code",
+    "description": "1ste project inlezen informatie Qr code",
+    "version": "0.0.1",
+    "dependencies": {},
+    "node-red": {
+        "settings": {
+            "flowFile": "flows_QR_code.json",
+            "credentialsFile": "flows_QR_code_cred.json"
+        }
+    }
+}
