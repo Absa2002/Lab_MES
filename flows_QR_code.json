@@ -1,1 +1,59 @@
-[]
+[
+    {
+        "id": "62841944bf586344",
+        "type": "tab",
+        "label": "mijn eerste flow",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9e8008e0c3d41401",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ad75876ab5d35e51",
+        "type": "inject",
+        "z": "62841944bf586344",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "6f4681ceb869f77b"
+            ]
+        ]
+    },
+    {
+        "id": "6f4681ceb869f77b",
+        "type": "debug",
+        "z": "62841944bf586344",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 80,
+        "wires": []
+    }
+]
