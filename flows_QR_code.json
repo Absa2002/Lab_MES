@@ -30,8 +30,8 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "payload": "",
-        "payloadType": "date",
+        "payload": "hello world",
+        "payloadType": "str",
         "x": 140,
         "y": 80,
         "wires": [
