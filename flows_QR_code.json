@@ -241,7 +241,25 @@
         "x": 530,
         "y": 100,
         "wires": [
-            []
+            [
+                "ad93bda144b1c7d2"
+            ]
         ]
+    },
+    {
+        "id": "ad93bda144b1c7d2",
+        "type": "debug",
+        "z": "b51514ddf056655b",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 100,
+        "wires": []
     }
 ]
