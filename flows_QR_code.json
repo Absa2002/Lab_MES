@@ -8,14 +8,6 @@
         "env": []
     },
     {
-        "id": "9e8008e0c3d41401",
-        "type": "tab",
-        "label": "Flow 1",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
         "id": "ad75876ab5d35e51",
         "type": "inject",
         "z": "62841944bf586344",
@@ -53,7 +45,7 @@
         "statusVal": "",
         "statusType": "auto",
         "x": 460,
-        "y": 80,
+        "y": 160,
         "wires": []
     }
 ]
