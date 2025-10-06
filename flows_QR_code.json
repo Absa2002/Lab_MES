@@ -16,6 +16,47 @@
         "env": []
     },
     {
+        "id": "0b36780804584ba3",
+        "type": "tab",
+        "label": "QR-Code reader",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "0e88b31386530682",
+        "type": "group",
+        "z": "0b36780804584ba3",
+        "name": "mijn eerste camera qr code lezer",
+        "style": {
+            "stroke": "#ff0000",
+            "fill": "#ffdf7f",
+            "label": true
+        },
+        "nodes": [
+            "cdcb42924b17e1d7",
+            "d76ff76aedad5b8b",
+            "c3ed56cdf89c0592",
+            "69f27bec5c16b44f",
+            "9ef70eaa79d28739",
+            "5babcdb0a47293cc",
+            "bc309ce9ad5df4e2",
+            "522dc60114cf036a",
+            "432d1b953a98ed88",
+            "2a92cdf13c51d92c",
+            "7dfbdf032738f66f",
+            "ff86e7c48010b224",
+            "737d9c3e535007aa",
+            "060e98de1519cdbb",
+            "a64ae92cf7b1385a",
+            "933754efddbefa3c"
+        ],
+        "x": 14,
+        "y": 19,
+        "w": 1052,
+        "h": 482
+    },
+    {
         "id": "1b06707d13895f86",
         "type": "mqtt-broker",
         "name": "",
@@ -45,6 +86,122 @@
         "willMsg": {},
         "userProps": "",
         "sessionExpiry": ""
+    },
+    {
+        "id": "3b66a8aa3573e4cf",
+        "type": "ui_tab",
+        "name": "eerste pagina",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d4df4d429c857d75",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "cf49e1141ab1c6a6",
+        "type": "ui_group",
+        "name": "mijngroep",
+        "tab": "3b66a8aa3573e4cf",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
     },
     {
         "id": "ad75876ab5d35e51",
@@ -86,86 +243,6 @@
         "x": 500,
         "y": 80,
         "wires": []
-    },
-    {
-        "id": "98165162483a656f",
-        "type": "mqtt in",
-        "z": "62841944bf586344",
-        "name": "",
-        "topic": "vives/labmes/absalom/foto",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "1b06707d13895f86",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 210,
-        "y": 180,
-        "wires": [
-            [
-                "ec81048ddcd66288"
-            ]
-        ]
-    },
-    {
-        "id": "787de1a4547dc47c",
-        "type": "debug",
-        "z": "62841944bf586344",
-        "name": "debug 2",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 940,
-        "y": 200,
-        "wires": []
-    },
-    {
-        "id": "ec81048ddcd66288",
-        "type": "image viewer",
-        "z": "62841944bf586344",
-        "name": "",
-        "width": "200",
-        "data": "payload",
-        "dataType": "msg",
-        "active": true,
-        "x": 490,
-        "y": 200,
-        "wires": [
-            [
-                "dac77f0980bbd40e"
-            ]
-        ]
-    },
-    {
-        "id": "dac77f0980bbd40e",
-        "type": "Barcode Decoder",
-        "z": "62841944bf586344",
-        "name": "",
-        "data": "payload",
-        "dataType": "msg",
-        "tryharder": "false",
-        "tryharderType": "bool",
-        "QR_CODE": true,
-        "DATA_MATRIX": false,
-        "PDF_417": false,
-        "EAN_8": false,
-        "EAN_13": false,
-        "CODE_39": false,
-        "CODE_128": false,
-        "ITF": false,
-        "RSS_14": false,
-        "x": 730,
-        "y": 200,
-        "wires": [
-            [
-                "787de1a4547dc47c"
-            ]
-        ]
     },
     {
         "id": "2cd2323dbff9d788",
@@ -260,6 +337,458 @@
         "statusType": "auto",
         "x": 720,
         "y": 100,
+        "wires": []
+    },
+    {
+        "id": "98165162483a656f",
+        "type": "mqtt in",
+        "z": "b51514ddf056655b",
+        "name": "",
+        "topic": "vives/labmes/absalom/foto",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "1b06707d13895f86",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 380,
+        "wires": [
+            [
+                "ec81048ddcd66288"
+            ]
+        ]
+    },
+    {
+        "id": "787de1a4547dc47c",
+        "type": "debug",
+        "z": "b51514ddf056655b",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "ec81048ddcd66288",
+        "type": "image viewer",
+        "z": "b51514ddf056655b",
+        "name": "",
+        "width": "200",
+        "data": "payload",
+        "dataType": "msg",
+        "active": true,
+        "x": 490,
+        "y": 400,
+        "wires": [
+            [
+                "dac77f0980bbd40e"
+            ]
+        ]
+    },
+    {
+        "id": "dac77f0980bbd40e",
+        "type": "Barcode Decoder",
+        "z": "b51514ddf056655b",
+        "name": "",
+        "data": "payload",
+        "dataType": "msg",
+        "tryharder": "false",
+        "tryharderType": "bool",
+        "QR_CODE": true,
+        "DATA_MATRIX": false,
+        "PDF_417": false,
+        "EAN_8": false,
+        "EAN_13": false,
+        "CODE_39": false,
+        "CODE_128": false,
+        "ITF": false,
+        "RSS_14": false,
+        "x": 730,
+        "y": 400,
+        "wires": [
+            [
+                "787de1a4547dc47c"
+            ]
+        ]
+    },
+    {
+        "id": "cdcb42924b17e1d7",
+        "type": "ui_webcam",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "mijnwebcam",
+        "group": "cf49e1141ab1c6a6",
+        "order": 0,
+        "width": 0,
+        "height": 5,
+        "countdown": false,
+        "autoStart": true,
+        "hideCaptureButton": false,
+        "showImage": "2",
+        "mirror": false,
+        "format": "png",
+        "x": 270,
+        "y": 200,
+        "wires": [
+            [
+                "69f27bec5c16b44f",
+                "9ef70eaa79d28739",
+                "5babcdb0a47293cc"
+            ]
+        ]
+    },
+    {
+        "id": "d76ff76aedad5b8b",
+        "type": "debug",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 960,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "c3ed56cdf89c0592",
+        "type": "inject",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "props": [
+            {
+                "p": "capture",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 110,
+        "y": 200,
+        "wires": [
+            [
+                "cdcb42924b17e1d7"
+            ]
+        ]
+    },
+    {
+        "id": "69f27bec5c16b44f",
+        "type": "image viewer",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "width": 160,
+        "data": "payload",
+        "dataType": "msg",
+        "active": true,
+        "x": 410,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9ef70eaa79d28739",
+        "type": "image-info",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "x": 390,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5babcdb0a47293cc",
+        "type": "Barcode Decoder",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "data": "payload",
+        "dataType": "msg",
+        "tryharder": false,
+        "tryharderType": "bool",
+        "QR_CODE": true,
+        "DATA_MATRIX": false,
+        "PDF_417": false,
+        "EAN_8": false,
+        "EAN_13": false,
+        "CODE_39": false,
+        "CODE_128": false,
+        "ITF": false,
+        "RSS_14": false,
+        "x": 490,
+        "y": 120,
+        "wires": [
+            [
+                "d76ff76aedad5b8b",
+                "522dc60114cf036a",
+                "7dfbdf032738f66f",
+                "737d9c3e535007aa"
+            ]
+        ]
+    },
+    {
+        "id": "bc309ce9ad5df4e2",
+        "type": "ui_toast",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 790,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "522dc60114cf036a",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.text",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "verwerking QR-Code",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 780,
+        "y": 340,
+        "wires": [
+            [
+                "bc309ce9ad5df4e2"
+            ]
+        ]
+    },
+    {
+        "id": "432d1b953a98ed88",
+        "type": "catch",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "scope": [
+            "5babcdb0a47293cc"
+        ],
+        "uncaught": false,
+        "x": 110,
+        "y": 400,
+        "wires": [
+            [
+                "2a92cdf13c51d92c",
+                "a64ae92cf7b1385a"
+            ]
+        ]
+    },
+    {
+        "id": "2a92cdf13c51d92c",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Geen QR-Code gevonden",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "verwerking QR-Code",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 400,
+        "wires": [
+            [
+                "bc309ce9ad5df4e2"
+            ]
+        ]
+    },
+    {
+        "id": "7dfbdf032738f66f",
+        "type": "file in",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "Qr code succes",
+        "filename": "C:\\Users\\absal\\Downloads\\alert-sound-for-zte.mp3",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 700,
+        "y": 60,
+        "wires": [
+            [
+                "ff86e7c48010b224"
+            ]
+        ]
+    },
+    {
+        "id": "ff86e7c48010b224",
+        "type": "ui_audio",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "group": "cf49e1141ab1c6a6",
+        "voice": "",
+        "always": "",
+        "x": 880,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "060e98de1519cdbb",
+        "type": "ui_artlessgauge2",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "group": "cf49e1141ab1c6a6",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "icon": "",
+        "label": "hoekverdraaiing",
+        "unit": "",
+        "layout": "radial",
+        "decimals": 0,
+        "differential": false,
+        "minmax": false,
+        "colorTrack": "#555555",
+        "style": "",
+        "colorFromTheme": true,
+        "property": "payload",
+        "secondary": "secondary",
+        "inline": false,
+        "animate": true,
+        "log2": false,
+        "sectors": [
+            {
+                "val": 0,
+                "col": "#ff9900",
+                "t": "min",
+                "dot": 0
+            },
+            {
+                "val": 360,
+                "col": "#ff9900",
+                "t": "max",
+                "dot": 0
+            }
+        ],
+        "lineWidth": 3,
+        "bgcolorFromTheme": true,
+        "diffCenter": "",
+        "x": 960,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "737d9c3e535007aa",
+        "type": "function",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "hoekverdraaiing",
+        "func": "function berekenHoekverdraaiing(resultPoints) {\n\nconst [p0, p1, p2] = resultPoints;\n\n    // p1 en p2 zijn objecten: {x: ..., y: ...}\n    const deltaX = p2.x - p1.x;\n    const deltaY = p2.y - p1.y;\n\n    // Hoek in radialen\n    const angleRad = Math.atan2(deltaY, deltaX);\n\n    // Omzetten naar graden\n    let angleDeg = angleRad * (180 / Math.PI);\n\n    // Optioneel: Normaliseren naar [0, 360)\n    if (angleDeg < 0) {\n        angleDeg += 360;\n    }\n\n    return angleDeg;\n}\n\nlet rotation = berekenHoekverdraaiing(msg.payload.resultPoints);\nmsg.payload=rotation;\nreturn msg;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 200,
+        "wires": [
+            [
+                "060e98de1519cdbb"
+            ]
+        ]
+    },
+    {
+        "id": "a64ae92cf7b1385a",
+        "type": "file in",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "No QR-code",
+        "filename": "C:\\Users\\absal\\Downloads\\icq-notification-sound-message-received-on-icq.mp3",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 470,
+        "y": 460,
+        "wires": [
+            [
+                "933754efddbefa3c"
+            ]
+        ]
+    },
+    {
+        "id": "933754efddbefa3c",
+        "type": "ui_audio",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "group": "cf49e1141ab1c6a6",
+        "voice": "",
+        "always": "",
+        "x": 640,
+        "y": 460,
         "wires": []
     }
 ]
