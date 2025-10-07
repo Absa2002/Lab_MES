@@ -24,6 +24,14 @@
         "env": []
     },
     {
+        "id": "22edf940968c68d8",
+        "type": "tab",
+        "label": "open excel sheet",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "0e88b31386530682",
         "type": "group",
         "z": "0b36780804584ba3",
@@ -49,12 +57,39 @@
             "737d9c3e535007aa",
             "060e98de1519cdbb",
             "a64ae92cf7b1385a",
-            "933754efddbefa3c"
+            "933754efddbefa3c",
+            "eb24062c8d3668d6"
         ],
         "x": 14,
         "y": 19,
         "w": 1052,
         "h": 482
+    },
+    {
+        "id": "4eb52d24fd62f5fa",
+        "type": "group",
+        "z": "22edf940968c68d8",
+        "name": "excel sheet",
+        "style": {
+            "stroke": "#92d04f",
+            "fill": "#e3f3d3",
+            "label": true
+        },
+        "nodes": [
+            "057fc25527c97396",
+            "e86a893eb91f8778",
+            "e6a53c048ffff12c",
+            "5e290375a2c8db97",
+            "828375862c059a59",
+            "d8ede5e68c241636",
+            "aad91b82a255f2ea",
+            "c874bef22999a263",
+            "60db30a3fe48ac54"
+        ],
+        "x": 14,
+        "y": 339,
+        "w": 1132,
+        "h": 262
     },
     {
         "id": "1b06707d13895f86",
@@ -525,7 +560,7 @@
         "name": "",
         "data": "payload",
         "dataType": "msg",
-        "tryharder": false,
+        "tryharder": "false",
         "tryharderType": "bool",
         "QR_CODE": true,
         "DATA_MATRIX": false,
@@ -543,7 +578,8 @@
                 "d76ff76aedad5b8b",
                 "522dc60114cf036a",
                 "7dfbdf032738f66f",
-                "737d9c3e535007aa"
+                "737d9c3e535007aa",
+                "eb24062c8d3668d6"
             ]
         ]
     },
@@ -790,5 +826,484 @@
         "x": 640,
         "y": 460,
         "wires": []
+    },
+    {
+        "id": "eb24062c8d3668d6",
+        "type": "ui_text",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "group": "cf49e1141ab1c6a6",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "text",
+        "format": "{{msg.payload.text}}",
+        "layout": "row-left",
+        "className": "",
+        "style": true,
+        "font": "",
+        "fontSize": "12",
+        "color": "#000000",
+        "x": 950,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "8e2c32d519dc6201",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "name": "qr-code ophalen",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.text",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 520,
+        "y": 660,
+        "wires": [
+            [
+                "87d47a8c62bb2063"
+            ]
+        ]
+    },
+    {
+        "id": "87d47a8c62bb2063",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "name": "keuze sheetname opslaan",
+        "rules": [
+            {
+                "t": "set",
+                "p": "sheetname",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 790,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "880881060111744b",
+        "type": "complete",
+        "z": "0b36780804584ba3",
+        "name": "",
+        "scope": [
+            "87d47a8c62bb2063"
+        ],
+        "uncaught": false,
+        "x": 290,
+        "y": 780,
+        "wires": [
+            [
+                "22a74d07365c815f"
+            ]
+        ]
+    },
+    {
+        "id": "c98d88c66f78a3c6",
+        "type": "complete",
+        "z": "0b36780804584ba3",
+        "name": "",
+        "scope": [
+            "5babcdb0a47293cc"
+        ],
+        "uncaught": false,
+        "x": 290,
+        "y": 660,
+        "wires": [
+            [
+                "8e2c32d519dc6201"
+            ]
+        ]
+    },
+    {
+        "id": "22a74d07365c815f",
+        "type": "function",
+        "z": "0b36780804584ba3",
+        "name": "function 1",
+        "func": "msg.filename = \"C:/Users/absal/Downloads/QRcode.xlsx\";\nmsg.selectSheetName = msg.payload.trim();\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 780,
+        "wires": [
+            [
+                "62dcc2e1639514a2"
+            ]
+        ]
+    },
+    {
+        "id": "62dcc2e1639514a2",
+        "type": "file in",
+        "z": "0b36780804584ba3",
+        "name": "",
+        "filename": "",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 680,
+        "y": 780,
+        "wires": [
+            [
+                "5d2b6da90598cd64"
+            ]
+        ]
+    },
+    {
+        "id": "5d2b6da90598cd64",
+        "type": "sheet",
+        "z": "0b36780804584ba3",
+        "name": "",
+        "sheetName": "",
+        "x": 850,
+        "y": 780,
+        "wires": [
+            [
+                "db3d234765f0f17c"
+            ]
+        ]
+    },
+    {
+        "id": "db3d234765f0f17c",
+        "type": "debug",
+        "z": "0b36780804584ba3",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "e2928792f082a38e",
+        "type": "file in",
+        "z": "22edf940968c68d8",
+        "name": "excel",
+        "filename": "C:\\Users\\absal\\Downloads\\QRcode.xlsx",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 270,
+        "y": 180,
+        "wires": [
+            [
+                "4c7bba29daae5ff8"
+            ]
+        ]
+    },
+    {
+        "id": "5a13e8dba99009f5",
+        "type": "inject",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 180,
+        "wires": [
+            [
+                "e2928792f082a38e"
+            ]
+        ]
+    },
+    {
+        "id": "4c7bba29daae5ff8",
+        "type": "book",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "raw": false,
+        "x": 430,
+        "y": 180,
+        "wires": [
+            [
+                "b9b28d872939f6ae"
+            ]
+        ]
+    },
+    {
+        "id": "f3ce37f455ebf5ee",
+        "type": "debug",
+        "z": "22edf940968c68d8",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1100,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "9a0be77abc99e258",
+        "type": "sheet",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "sheetName": "",
+        "x": 870,
+        "y": 180,
+        "wires": [
+            [
+                "f3ce37f455ebf5ee"
+            ]
+        ]
+    },
+    {
+        "id": "b9b28d872939f6ae",
+        "type": "change",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "selectSheetName",
+                "pt": "msg",
+                "to": "glenfiddich",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 180,
+        "wires": [
+            [
+                "9a0be77abc99e258"
+            ]
+        ]
+    },
+    {
+        "id": "057fc25527c97396",
+        "type": "function",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "function 2",
+        "func": "msg.filename = \"C:/Users/absal/Downloads/QRcode.xlsx\";\nmsg.selectSheetName = msg.payload.trim();\nreturn msg;\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 520,
+        "wires": [
+            [
+                "e86a893eb91f8778"
+            ]
+        ]
+    },
+    {
+        "id": "e86a893eb91f8778",
+        "type": "file in",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "filename": "",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 660,
+        "y": 520,
+        "wires": [
+            [
+                "e6a53c048ffff12c"
+            ]
+        ]
+    },
+    {
+        "id": "e6a53c048ffff12c",
+        "type": "sheet",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "sheetName": "",
+        "x": 830,
+        "y": 520,
+        "wires": [
+            [
+                "5e290375a2c8db97"
+            ]
+        ]
+    },
+    {
+        "id": "5e290375a2c8db97",
+        "type": "debug",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "828375862c059a59",
+        "type": "ui_webcam",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "mijnwebcam",
+        "group": "cf49e1141ab1c6a6",
+        "order": 0,
+        "width": 0,
+        "height": 5,
+        "countdown": false,
+        "autoStart": true,
+        "hideCaptureButton": false,
+        "showImage": "2",
+        "mirror": false,
+        "format": "png",
+        "x": 270,
+        "y": 520,
+        "wires": [
+            [
+                "aad91b82a255f2ea",
+                "c874bef22999a263",
+                "60db30a3fe48ac54",
+                "057fc25527c97396"
+            ]
+        ]
+    },
+    {
+        "id": "d8ede5e68c241636",
+        "type": "inject",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "props": [
+            {
+                "p": "capture",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 110,
+        "y": 520,
+        "wires": [
+            [
+                "828375862c059a59"
+            ]
+        ]
+    },
+    {
+        "id": "aad91b82a255f2ea",
+        "type": "image viewer",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "width": 160,
+        "data": "payload",
+        "dataType": "msg",
+        "active": true,
+        "x": 410,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c874bef22999a263",
+        "type": "image-info",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "x": 390,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "60db30a3fe48ac54",
+        "type": "Barcode Decoder",
+        "z": "22edf940968c68d8",
+        "g": "4eb52d24fd62f5fa",
+        "name": "",
+        "data": "payload",
+        "dataType": "msg",
+        "tryharder": "false",
+        "tryharderType": "bool",
+        "QR_CODE": true,
+        "DATA_MATRIX": false,
+        "PDF_417": false,
+        "EAN_8": false,
+        "EAN_13": false,
+        "CODE_39": false,
+        "CODE_128": false,
+        "ITF": false,
+        "RSS_14": false,
+        "x": 490,
+        "y": 440,
+        "wires": [
+            []
+        ]
     }
 ]
