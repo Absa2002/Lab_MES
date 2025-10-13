@@ -16,19 +16,27 @@
         "env": []
     },
     {
-        "id": "0b36780804584ba3",
-        "type": "tab",
-        "label": "QR-Code reader",
-        "disabled": false,
-        "info": "",
-        "env": []
-    },
-    {
         "id": "22edf940968c68d8",
         "type": "tab",
         "label": "open excel sheet",
         "disabled": false,
         "info": "",
+        "env": []
+    },
+    {
+        "id": "0b36780804584ba3",
+        "type": "tab",
+        "label": "QR-Code ",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f1a6eb547e4bcb42",
+        "type": "tab",
+        "label": "kleur/vorm herkenning",
+        "disabled": false,
+        "info": "open CV: computer vision",
         "env": []
     },
     {
@@ -55,12 +63,13 @@
             "060e98de1519cdbb",
             "a64ae92cf7b1385a",
             "933754efddbefa3c",
-            "eb24062c8d3668d6"
+            "eb24062c8d3668d6",
+            "5fc3e9593c45ea4d"
         ],
         "x": 14,
-        "y": 99,
+        "y": 19,
         "w": 1132,
-        "h": 342
+        "h": 402
     },
     {
         "id": "e50d27abeca9dfca",
@@ -87,12 +96,42 @@
             "134d88896212bf1e",
             "7c32c053ca17ed1e",
             "3229f5e2fe9cd3cb",
-            "4beea28e3b6497d8"
+            "4beea28e3b6497d8",
+            "76e6ab1264d4d7ef",
+            "848af00f821be522",
+            "879a604b2149e7e2",
+            "4e76574d1af320a1",
+            "652a22d75fa0e8e5",
+            "ef3dcbb2bf8ef09d",
+            "1fd7f59a466362d2"
         ],
         "x": 14,
-        "y": 499,
+        "y": 459,
         "w": 1172,
-        "h": 302
+        "h": 568
+    },
+    {
+        "id": "1fd7f59a466362d2",
+        "type": "group",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "QR-Code maker",
+        "style": {
+            "stroke": "#0070c0",
+            "fill": "#bfdbef",
+            "label": true
+        },
+        "nodes": [
+            "06f1c599251f2ef2",
+            "1410d0be8b9bd6fd",
+            "7822e4fbd4ae8d04",
+            "d819ab1452cb8d87",
+            "eb3989b098f1bf3f"
+        ],
+        "x": 74,
+        "y": 919,
+        "w": 1032,
+        "h": 82
     },
     {
         "id": "1b06707d13895f86",
@@ -233,12 +272,12 @@
     {
         "id": "b289d50d96e918e0",
         "type": "ui_group",
-        "name": "hoekverdraaiing",
+        "name": "camera",
         "tab": "84965439bcdf5a29",
         "order": 1,
         "disp": true,
         "width": 6,
-        "collapse": false,
+        "collapse": true,
         "className": ""
     },
     {
@@ -257,6 +296,58 @@
         "order": 1,
         "disp": true,
         "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0bdb0aa934ae4b04",
+        "type": "ui_group",
+        "name": "table",
+        "tab": "304f2d52810f7bbd",
+        "order": 2,
+        "disp": true,
+        "width": "9",
+        "collapse": true,
+        "className": ""
+    },
+    {
+        "id": "ed205df25fdbe10a",
+        "type": "ui_group",
+        "name": "QR-Code",
+        "tab": "304f2d52810f7bbd",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": true,
+        "className": ""
+    },
+    {
+        "id": "0b303729e3e9c6de",
+        "type": "ui_group",
+        "name": "angle",
+        "tab": "84965439bcdf5a29",
+        "order": 2,
+        "disp": true,
+        "width": "8",
+        "collapse": true,
+        "className": ""
+    },
+    {
+        "id": "17944b11d0c8a388",
+        "type": "ui_tab",
+        "name": "kleur/vorm",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "4f3f73fa671415ce",
+        "type": "ui_group",
+        "name": "kleur/vorm herkenning",
+        "tab": "17944b11d0c8a388",
+        "order": 1,
+        "disp": true,
+        "width": "12",
         "collapse": false,
         "className": ""
     },
@@ -409,8 +500,8 @@
         "rap": true,
         "rh": 0,
         "inputs": 0,
-        "x": 210,
-        "y": 380,
+        "x": 170,
+        "y": 180,
         "wires": [
             [
                 "ec81048ddcd66288"
@@ -429,8 +520,8 @@
         "complete": "false",
         "statusVal": "",
         "statusType": "auto",
-        "x": 940,
-        "y": 400,
+        "x": 900,
+        "y": 180,
         "wires": []
     },
     {
@@ -442,8 +533,8 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 490,
-        "y": 400,
+        "x": 450,
+        "y": 180,
         "wires": [
             [
                 "dac77f0980bbd40e"
@@ -468,13 +559,133 @@
         "CODE_128": false,
         "ITF": false,
         "RSS_14": false,
-        "x": 730,
-        "y": 400,
+        "x": 690,
+        "y": 180,
         "wires": [
             [
                 "787de1a4547dc47c"
             ]
         ]
+    },
+    {
+        "id": "e2928792f082a38e",
+        "type": "file in",
+        "z": "22edf940968c68d8",
+        "name": "excel",
+        "filename": "C:\\Users\\absal\\Downloads\\QRcode.xlsx",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 390,
+        "y": 80,
+        "wires": [
+            [
+                "4c7bba29daae5ff8"
+            ]
+        ]
+    },
+    {
+        "id": "5a13e8dba99009f5",
+        "type": "inject",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 80,
+        "wires": [
+            [
+                "e2928792f082a38e"
+            ]
+        ]
+    },
+    {
+        "id": "4c7bba29daae5ff8",
+        "type": "book",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "raw": false,
+        "x": 550,
+        "y": 80,
+        "wires": [
+            [
+                "b9b28d872939f6ae"
+            ]
+        ]
+    },
+    {
+        "id": "9a0be77abc99e258",
+        "type": "sheet",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "sheetName": "",
+        "x": 950,
+        "y": 80,
+        "wires": [
+            [
+                "7578400cb596c3bf"
+            ]
+        ]
+    },
+    {
+        "id": "b9b28d872939f6ae",
+        "type": "change",
+        "z": "22edf940968c68d8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "selectSheetName",
+                "pt": "msg",
+                "to": "glenfiddich",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 750,
+        "y": 80,
+        "wires": [
+            [
+                "9a0be77abc99e258"
+            ]
+        ]
+    },
+    {
+        "id": "7578400cb596c3bf",
+        "type": "debug",
+        "z": "22edf940968c68d8",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 80,
+        "wires": []
     },
     {
         "id": "cdcb42924b17e1d7",
@@ -493,7 +704,7 @@
         "mirror": false,
         "format": "png",
         "x": 270,
-        "y": 360,
+        "y": 280,
         "wires": [
             [
                 "5babcdb0a47293cc"
@@ -519,7 +730,7 @@
         "onceDelay": 0.1,
         "topic": "",
         "x": 110,
-        "y": 360,
+        "y": 280,
         "wires": [
             [
                 "cdcb42924b17e1d7"
@@ -531,7 +742,7 @@
         "type": "Barcode Decoder",
         "z": "0b36780804584ba3",
         "g": "0e88b31386530682",
-        "name": "",
+        "name": "QR-code hoek",
         "data": "payload",
         "dataType": "msg",
         "tryharder": "false",
@@ -545,8 +756,8 @@
         "CODE_128": false,
         "ITF": false,
         "RSS_14": false,
-        "x": 470,
-        "y": 360,
+        "x": 460,
+        "y": 280,
         "wires": [
             [
                 "522dc60114cf036a",
@@ -573,7 +784,7 @@
         "topic": "",
         "name": "",
         "x": 970,
-        "y": 140,
+        "y": 60,
         "wires": []
     },
     {
@@ -604,7 +815,7 @@
         "to": "",
         "reg": false,
         "x": 720,
-        "y": 220,
+        "y": 140,
         "wires": [
             [
                 "bc309ce9ad5df4e2"
@@ -622,7 +833,7 @@
         ],
         "uncaught": false,
         "x": 90,
-        "y": 140,
+        "y": 60,
         "wires": [
             [
                 "2a92cdf13c51d92c",
@@ -658,7 +869,7 @@
         "to": "",
         "reg": false,
         "x": 300,
-        "y": 140,
+        "y": 60,
         "wires": [
             [
                 "bc309ce9ad5df4e2"
@@ -679,7 +890,7 @@
         "encoding": "none",
         "allProps": false,
         "x": 820,
-        "y": 320,
+        "y": 240,
         "wires": [
             [
                 "ff86e7c48010b224"
@@ -696,7 +907,7 @@
         "voice": "",
         "always": "",
         "x": 1020,
-        "y": 320,
+        "y": 240,
         "wires": []
     },
     {
@@ -704,18 +915,18 @@
         "type": "ui_artlessgauge2",
         "z": "0b36780804584ba3",
         "g": "0e88b31386530682",
-        "group": "b289d50d96e918e0",
+        "group": "0b303729e3e9c6de",
         "order": 2,
         "width": 0,
         "height": 0,
         "name": "",
         "icon": "",
-        "label": "hoekverdraaiing",
+        "label": "angle",
         "unit": "",
         "layout": "radial",
         "decimals": 0,
         "differential": false,
-        "minmax": false,
+        "minmax": true,
         "colorTrack": "#555555",
         "style": "",
         "colorFromTheme": true,
@@ -738,11 +949,11 @@
                 "dot": 0
             }
         ],
-        "lineWidth": 3,
+        "lineWidth": "7",
         "bgcolorFromTheme": true,
         "diffCenter": "",
         "x": 1040,
-        "y": 400,
+        "y": 320,
         "wires": []
     },
     {
@@ -759,7 +970,7 @@
         "finalize": "",
         "libs": [],
         "x": 820,
-        "y": 400,
+        "y": 320,
         "wires": [
             [
                 "060e98de1519cdbb"
@@ -780,7 +991,7 @@
         "encoding": "none",
         "allProps": false,
         "x": 290,
-        "y": 200,
+        "y": 120,
         "wires": [
             [
                 "933754efddbefa3c"
@@ -797,7 +1008,7 @@
         "voice": "",
         "always": "",
         "x": 460,
-        "y": 200,
+        "y": 120,
         "wires": []
     },
     {
@@ -810,16 +1021,16 @@
         "width": 0,
         "height": 0,
         "name": "",
-        "label": "text",
+        "label": "name",
         "format": "{{msg.payload.text}}",
-        "layout": "row-left",
+        "layout": "row-spread",
         "className": "",
         "style": true,
         "font": "",
         "fontSize": "12",
         "color": "#000000",
         "x": 1010,
-        "y": 360,
+        "y": 280,
         "wires": []
     },
     {
@@ -843,7 +1054,7 @@
         "to": "",
         "reg": false,
         "x": 820,
-        "y": 540,
+        "y": 600,
         "wires": [
             [
                 "87d47a8c62bb2063"
@@ -871,7 +1082,7 @@
         "to": "",
         "reg": false,
         "x": 1050,
-        "y": 540,
+        "y": 600,
         "wires": [
             []
         ]
@@ -888,7 +1099,7 @@
         ],
         "uncaught": false,
         "x": 110,
-        "y": 620,
+        "y": 680,
         "wires": [
             [
                 "b2847581c37bf8f4"
@@ -909,7 +1120,7 @@
         "encoding": "none",
         "allProps": false,
         "x": 130,
-        "y": 680,
+        "y": 740,
         "wires": [
             [
                 "e20899997d7f1004"
@@ -924,7 +1135,7 @@
         "name": "",
         "raw": false,
         "x": 270,
-        "y": 680,
+        "y": 740,
         "wires": [
             [
                 "6aabef7d21ace24b"
@@ -937,12 +1148,13 @@
         "z": "0b36780804584ba3",
         "g": "e50d27abeca9dfca",
         "name": "",
-        "sheetName": "glenfiddich",
-        "x": 650,
-        "y": 680,
+        "sheetName": "",
+        "x": 670,
+        "y": 740,
         "wires": [
             [
-                "ae89c9eaef414ecd"
+                "ae89c9eaef414ecd",
+                "ef3dcbb2bf8ef09d"
             ]
         ]
     },
@@ -967,7 +1179,7 @@
         "to": "",
         "reg": false,
         "x": 470,
-        "y": 680,
+        "y": 740,
         "wires": [
             [
                 "0322201f04d977ff"
@@ -984,10 +1196,10 @@
         "fieldType": "msg",
         "format": "handlebars",
         "syntax": "mustache",
-        "template": "[\n{\n    \"quantity\":\" {{payload.A2.v}}\",\n    \"price\":\" {{payload.B2.v}}\",\n    \"minimum order\":\" {{payload.C2.v}}\",\n    \"value stock\":\" {{payload.D2.v}}\"\n}\n]",
+        "template": "[\n    {\n        \"quantity\":\" {{payload.A2.v}}\",\n        \"price\":\" {{payload.B2.v}}\",\n        \"minimum order\":\" {{payload.C2.v}}\",\n        \"value stock\":\" {{payload.D2.v}}\"\n    }\n]",
         "output": "json",
-        "x": 860,
-        "y": 680,
+        "x": 880,
+        "y": 740,
         "wires": [
             [
                 "81286ab65f29c474"
@@ -1017,7 +1229,7 @@
         "payload": "",
         "payloadType": "date",
         "x": 120,
-        "y": 760,
+        "y": 820,
         "wires": [
             [
                 "b2847581c37bf8f4"
@@ -1029,7 +1241,7 @@
         "type": "ui_table",
         "z": "0b36780804584ba3",
         "g": "e50d27abeca9dfca",
-        "group": "7d9f4801f6280386",
+        "group": "0bdb0aa934ae4b04",
         "name": "info artikel",
         "order": 6,
         "width": 0,
@@ -1038,7 +1250,7 @@
             {
                 "field": "quantity",
                 "title": "quantity",
-                "width": "",
+                "width": "20%",
                 "align": "left",
                 "formatter": "plaintext",
                 "formatterParams": {
@@ -1048,7 +1260,7 @@
             {
                 "field": "price",
                 "title": "price",
-                "width": "",
+                "width": "20%",
                 "align": "left",
                 "formatter": "plaintext",
                 "formatterParams": {
@@ -1058,7 +1270,7 @@
             {
                 "field": "minimum order",
                 "title": "minimum order",
-                "width": "",
+                "width": "35%",
                 "align": "left",
                 "formatter": "plaintext",
                 "formatterParams": {
@@ -1068,7 +1280,7 @@
             {
                 "field": "value stock",
                 "title": "value stock",
-                "width": "",
+                "width": "25%",
                 "align": "left",
                 "formatter": "plaintext",
                 "formatterParams": {
@@ -1079,7 +1291,7 @@
         "outputs": 0,
         "cts": false,
         "x": 1090,
-        "y": 680,
+        "y": 820,
         "wires": []
     },
     {
@@ -1100,8 +1312,8 @@
         "topic": "",
         "payload": "[]",
         "payloadType": "json",
-        "x": 870,
-        "y": 640,
+        "x": 910,
+        "y": 700,
         "wires": [
             [
                 "81286ab65f29c474"
@@ -1114,7 +1326,7 @@
         "z": "0b36780804584ba3",
         "g": "e50d27abeca9dfca",
         "name": "",
-        "group": "7d9f4801f6280386",
+        "group": "0bdb0aa934ae4b04",
         "order": 10,
         "width": 0,
         "height": 0,
@@ -1129,11 +1341,12 @@
         "payloadType": "json",
         "topic": "topic",
         "topicType": "msg",
-        "x": 890,
-        "y": 720,
+        "x": 730,
+        "y": 820,
         "wires": [
             [
-                "81286ab65f29c474"
+                "81286ab65f29c474",
+                "76e6ab1264d4d7ef"
             ]
         ]
     },
@@ -1154,7 +1367,7 @@
         "mirror": false,
         "format": "png",
         "x": 330,
-        "y": 540,
+        "y": 600,
         "wires": [
             [
                 "4beea28e3b6497d8"
@@ -1184,7 +1397,7 @@
         "payload": "",
         "payloadType": "date",
         "x": 140,
-        "y": 540,
+        "y": 600,
         "wires": [
             [
                 "7c32c053ca17ed1e"
@@ -1196,6 +1409,425 @@
         "type": "Barcode Decoder",
         "z": "0b36780804584ba3",
         "g": "e50d27abeca9dfca",
+        "name": "QR-Code excel",
+        "data": "payload",
+        "dataType": "msg",
+        "tryharder": "false",
+        "tryharderType": "bool",
+        "QR_CODE": true,
+        "DATA_MATRIX": false,
+        "PDF_417": false,
+        "EAN_8": false,
+        "EAN_13": false,
+        "CODE_39": false,
+        "CODE_128": false,
+        "ITF": false,
+        "RSS_14": false,
+        "x": 540,
+        "y": 600,
+        "wires": [
+            [
+                "8e2c32d519dc6201",
+                "76e6ab1264d4d7ef",
+                "879a604b2149e7e2"
+            ]
+        ]
+    },
+    {
+        "id": "5fc3e9593c45ea4d",
+        "type": "ui_button",
+        "z": "0b36780804584ba3",
+        "g": "0e88b31386530682",
+        "name": "",
+        "group": "0b303729e3e9c6de",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "clear measurement",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "[]",
+        "payloadType": "json",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 810,
+        "y": 380,
+        "wires": [
+            [
+                "060e98de1519cdbb",
+                "eb24062c8d3668d6"
+            ]
+        ]
+    },
+    {
+        "id": "76e6ab1264d4d7ef",
+        "type": "ui_text",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "group": "7d9f4801f6280386",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Product",
+        "format": "{{msg.payload.text}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": true,
+        "font": "",
+        "fontSize": "13",
+        "color": "#000000",
+        "x": 800,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "06f1c599251f2ef2",
+        "type": "template",
+        "z": "0b36780804584ba3",
+        "g": "1fd7f59a466362d2",
+        "name": "",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "[\n    {\n        \"sheetname\":\"{{flow.sheetname}}\",\n        \"quantity\":\" {{payload.A2.v}}\",\n        \"price\":\" {{payload.B2.v}}\",\n        \"minimum order\":\" {{payload.C2.v}}\",\n        \"value stock\":\" {{payload.D2.v}}\"\n    }\n]",
+        "output": "str",
+        "x": 420,
+        "y": 960,
+        "wires": [
+            [
+                "d819ab1452cb8d87"
+            ]
+        ]
+    },
+    {
+        "id": "848af00f821be522",
+        "type": "ui_toast",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "position": "top right",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 910,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "879a604b2149e7e2",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.text",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "verwerking QR-Code",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 560,
+        "y": 540,
+        "wires": [
+            [
+                "848af00f821be522"
+            ]
+        ]
+    },
+    {
+        "id": "4e76574d1af320a1",
+        "type": "catch",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "",
+        "scope": [
+            "5babcdb0a47293cc",
+            "4beea28e3b6497d8"
+        ],
+        "uncaught": false,
+        "x": 110,
+        "y": 500,
+        "wires": [
+            [
+                "652a22d75fa0e8e5"
+            ]
+        ]
+    },
+    {
+        "id": "652a22d75fa0e8e5",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Geen QR-Code gevonden",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "verwerking QR-Code",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 320,
+        "y": 500,
+        "wires": [
+            [
+                "848af00f821be522"
+            ]
+        ]
+    },
+    {
+        "id": "1410d0be8b9bd6fd",
+        "type": "ui_media",
+        "z": "0b36780804584ba3",
+        "g": "1fd7f59a466362d2",
+        "group": "ed205df25fdbe10a",
+        "name": "",
+        "width": 0,
+        "height": 0,
+        "order": 4,
+        "category": "",
+        "file": "",
+        "layout": "adjust",
+        "showcontrols": true,
+        "loop": true,
+        "onstart": false,
+        "scope": "local",
+        "tooltip": "",
+        "x": 1030,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7822e4fbd4ae8d04",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "1fd7f59a466362d2",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "mimetype",
+                "pt": "msg",
+                "to": "image/png",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 830,
+        "y": 960,
+        "wires": [
+            [
+                "1410d0be8b9bd6fd"
+            ]
+        ]
+    },
+    {
+        "id": "d819ab1452cb8d87",
+        "type": "Barcode Generator",
+        "z": "0b36780804584ba3",
+        "g": "1fd7f59a466362d2",
+        "name": "",
+        "data": "payload",
+        "dataType": "msg",
+        "barcode": "qrcode",
+        "barcodeType": "barcode",
+        "options": "",
+        "optionsType": "ui",
+        "sendProperty": "payload",
+        "props": [
+            {
+                "p": "rotate",
+                "v": "N",
+                "vt": "str"
+            },
+            {
+                "p": "includetext",
+                "v": "true",
+                "vt": "bool"
+            },
+            {
+                "p": "textxalign",
+                "v": "center",
+                "vt": "str"
+            }
+        ],
+        "x": 610,
+        "y": 960,
+        "wires": [
+            [
+                "7822e4fbd4ae8d04"
+            ]
+        ]
+    },
+    {
+        "id": "ef3dcbb2bf8ef09d",
+        "type": "change",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "quantity",
+                "pt": "flow",
+                "to": "payload.A2.v",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "price",
+                "pt": "flow",
+                "to": "payload.B2.v",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "minimumorder",
+                "pt": "flow",
+                "to": "payload.C2",
+                "tot": "msg"
+            },
+            {
+                "t": "set",
+                "p": "valuestock",
+                "pt": "flow",
+                "to": "payload.D2.v",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 460,
+        "y": 820,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "eb3989b098f1bf3f",
+        "type": "complete",
+        "z": "0b36780804584ba3",
+        "g": "1fd7f59a466362d2",
+        "name": "",
+        "scope": [
+            "ef3dcbb2bf8ef09d"
+        ],
+        "uncaught": false,
+        "x": 170,
+        "y": 960,
+        "wires": [
+            [
+                "06f1c599251f2ef2"
+            ]
+        ]
+    },
+    {
+        "id": "ea653b590db22f04",
+        "type": "ui_colour_picker",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "label": "colour 2",
+        "group": "4f3f73fa671415ce",
+        "format": "hsv",
+        "outformat": "object",
+        "showSwatch": true,
+        "showPicker": false,
+        "showValue": true,
+        "showHue": false,
+        "showAlpha": false,
+        "showLightness": true,
+        "square": "false",
+        "dynOutput": "false",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 1000,
+        "y": 280,
+        "wires": [
+            [
+                "b9e4918bce729b62"
+            ]
+        ]
+    },
+    {
+        "id": "7dfad7176f2d73aa",
+        "type": "ui_webcam",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "group": "4f3f73fa671415ce",
+        "order": 0,
+        "width": 0,
+        "height": 5,
+        "countdown": false,
+        "autoStart": false,
+        "hideCaptureButton": false,
+        "showImage": "2",
+        "mirror": true,
+        "format": "png",
+        "x": 300,
+        "y": 280,
+        "wires": [
+            [
+                "347880e2745f13b7"
+            ]
+        ]
+    },
+    {
+        "id": "347880e2745f13b7",
+        "type": "Barcode Decoder",
+        "z": "f1a6eb547e4bcb42",
         "name": "",
         "data": "payload",
         "dataType": "msg",
@@ -1211,102 +1843,87 @@
         "ITF": false,
         "RSS_14": false,
         "x": 550,
-        "y": 540,
+        "y": 280,
         "wires": [
-            [
-                "8e2c32d519dc6201"
-            ]
+            []
         ]
     },
     {
-        "id": "e2928792f082a38e",
-        "type": "file in",
-        "z": "22edf940968c68d8",
-        "name": "excel",
-        "filename": "C:\\Users\\absal\\Downloads\\QRcode.xlsx",
-        "filenameType": "str",
-        "format": "",
-        "chunk": false,
-        "sendError": false,
-        "encoding": "none",
-        "allProps": false,
-        "x": 330,
-        "y": 260,
-        "wires": [
-            [
-                "4c7bba29daae5ff8"
-            ]
-        ]
-    },
-    {
-        "id": "5a13e8dba99009f5",
-        "type": "inject",
-        "z": "22edf940968c68d8",
+        "id": "e593676139059dd8",
+        "type": "ui_colour_picker",
+        "z": "f1a6eb547e4bcb42",
         "name": "",
-        "props": [
-            {
-                "p": "payload"
-            },
-            {
-                "p": "topic",
-                "vt": "str"
-            }
-        ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 100,
-        "y": 260,
+        "label": "colour 3",
+        "group": "4f3f73fa671415ce",
+        "format": "hsv",
+        "outformat": "object",
+        "showSwatch": true,
+        "showPicker": false,
+        "showValue": true,
+        "showHue": false,
+        "showAlpha": false,
+        "showLightness": true,
+        "square": "false",
+        "dynOutput": "false",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 1000,
+        "y": 340,
         "wires": [
             [
-                "e2928792f082a38e"
+                "628f47b03ab630b2"
             ]
         ]
     },
     {
-        "id": "4c7bba29daae5ff8",
-        "type": "book",
-        "z": "22edf940968c68d8",
+        "id": "46a1decc131b8279",
+        "type": "ui_colour_picker",
+        "z": "f1a6eb547e4bcb42",
         "name": "",
-        "raw": false,
-        "x": 490,
-        "y": 260,
+        "label": "colour 1",
+        "group": "4f3f73fa671415ce",
+        "format": "hsv",
+        "outformat": "object",
+        "showSwatch": true,
+        "showPicker": false,
+        "showValue": true,
+        "showHue": false,
+        "showAlpha": false,
+        "showLightness": true,
+        "square": "false",
+        "dynOutput": "false",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "className": "",
+        "x": 1000,
+        "y": 220,
         "wires": [
             [
-                "b9b28d872939f6ae"
+                "c3f1effadc05c9b7"
             ]
         ]
     },
     {
-        "id": "9a0be77abc99e258",
-        "type": "sheet",
-        "z": "22edf940968c68d8",
-        "name": "",
-        "sheetName": "",
-        "x": 890,
-        "y": 260,
-        "wires": [
-            [
-                "7578400cb596c3bf"
-            ]
-        ]
-    },
-    {
-        "id": "b9b28d872939f6ae",
+        "id": "c3f1effadc05c9b7",
         "type": "change",
-        "z": "22edf940968c68d8",
+        "z": "f1a6eb547e4bcb42",
         "name": "",
         "rules": [
             {
                 "t": "set",
-                "p": "selectSheetName",
-                "pt": "msg",
-                "to": "glenfiddich",
-                "tot": "str"
+                "p": "colour1_h",
+                "pt": "flow",
+                "to": "payload.h",
+                "tot": "msg"
             }
         ],
         "action": "",
@@ -1314,28 +1931,60 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 690,
-        "y": 260,
+        "x": 1210,
+        "y": 220,
         "wires": [
-            [
-                "9a0be77abc99e258"
-            ]
+            []
         ]
     },
     {
-        "id": "7578400cb596c3bf",
-        "type": "debug",
-        "z": "22edf940968c68d8",
-        "name": "debug 5",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1060,
-        "y": 260,
-        "wires": []
+        "id": "b9e4918bce729b62",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "colour2_h",
+                "pt": "flow",
+                "to": "payload.h",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1210,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "628f47b03ab630b2",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "colour3_h",
+                "pt": "flow",
+                "to": "payload.h",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1210,
+        "y": 340,
+        "wires": [
+            []
+        ]
     }
 ]
