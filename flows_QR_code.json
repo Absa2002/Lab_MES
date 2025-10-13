@@ -134,6 +134,29 @@
         "h": 82
     },
     {
+        "id": "affa59a94a91fc1b",
+        "type": "group",
+        "z": "f1a6eb547e4bcb42",
+        "name": "set_colour reference Points",
+        "style": {
+            "stroke": "#ffC000",
+            "fill": "#ffefbf",
+            "label": true
+        },
+        "nodes": [
+            "ea653b590db22f04",
+            "e593676139059dd8",
+            "46a1decc131b8279",
+            "c3f1effadc05c9b7",
+            "b9e4918bce729b62",
+            "628f47b03ab630b2"
+        ],
+        "x": 1054,
+        "y": 79,
+        "w": 412,
+        "h": 202
+    },
+    {
         "id": "1b06707d13895f86",
         "type": "mqtt-broker",
         "name": "",
@@ -343,11 +366,22 @@
     {
         "id": "4f3f73fa671415ce",
         "type": "ui_group",
-        "name": "kleur/vorm herkenning",
+        "name": "kleur herkenning",
         "tab": "17944b11d0c8a388",
         "order": 1,
         "disp": true,
         "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2bc6338243671f4a",
+        "type": "ui_group",
+        "name": "file selction",
+        "tab": "17944b11d0c8a388",
+        "order": 2,
+        "disp": true,
+        "width": 6,
         "collapse": false,
         "className": ""
     },
@@ -1773,6 +1807,7 @@
         "id": "ea653b590db22f04",
         "type": "ui_colour_picker",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "label": "colour 2",
         "group": "4f3f73fa671415ce",
@@ -1793,8 +1828,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1000,
-        "y": 280,
+        "x": 1140,
+        "y": 180,
         "wires": [
             [
                 "b9e4918bce729b62"
@@ -1802,56 +1837,10 @@
         ]
     },
     {
-        "id": "7dfad7176f2d73aa",
-        "type": "ui_webcam",
-        "z": "f1a6eb547e4bcb42",
-        "name": "",
-        "group": "4f3f73fa671415ce",
-        "order": 0,
-        "width": 0,
-        "height": 5,
-        "countdown": false,
-        "autoStart": false,
-        "hideCaptureButton": false,
-        "showImage": "2",
-        "mirror": true,
-        "format": "png",
-        "x": 300,
-        "y": 280,
-        "wires": [
-            [
-                "347880e2745f13b7"
-            ]
-        ]
-    },
-    {
-        "id": "347880e2745f13b7",
-        "type": "Barcode Decoder",
-        "z": "f1a6eb547e4bcb42",
-        "name": "",
-        "data": "payload",
-        "dataType": "msg",
-        "tryharder": "false",
-        "tryharderType": "bool",
-        "QR_CODE": true,
-        "DATA_MATRIX": false,
-        "PDF_417": false,
-        "EAN_8": false,
-        "EAN_13": false,
-        "CODE_39": false,
-        "CODE_128": false,
-        "ITF": false,
-        "RSS_14": false,
-        "x": 550,
-        "y": 280,
-        "wires": [
-            []
-        ]
-    },
-    {
         "id": "e593676139059dd8",
         "type": "ui_colour_picker",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "label": "colour 3",
         "group": "4f3f73fa671415ce",
@@ -1872,8 +1861,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1000,
-        "y": 340,
+        "x": 1140,
+        "y": 240,
         "wires": [
             [
                 "628f47b03ab630b2"
@@ -1884,6 +1873,7 @@
         "id": "46a1decc131b8279",
         "type": "ui_colour_picker",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "label": "colour 1",
         "group": "4f3f73fa671415ce",
@@ -1904,8 +1894,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1000,
-        "y": 220,
+        "x": 1140,
+        "y": 120,
         "wires": [
             [
                 "c3f1effadc05c9b7"
@@ -1916,6 +1906,7 @@
         "id": "c3f1effadc05c9b7",
         "type": "change",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "rules": [
             {
@@ -1931,8 +1922,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1210,
-        "y": 220,
+        "x": 1350,
+        "y": 120,
         "wires": [
             []
         ]
@@ -1941,6 +1932,7 @@
         "id": "b9e4918bce729b62",
         "type": "change",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "rules": [
             {
@@ -1956,8 +1948,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1210,
-        "y": 280,
+        "x": 1350,
+        "y": 180,
         "wires": [
             []
         ]
@@ -1966,6 +1958,7 @@
         "id": "628f47b03ab630b2",
         "type": "change",
         "z": "f1a6eb547e4bcb42",
+        "g": "affa59a94a91fc1b",
         "name": "",
         "rules": [
             {
@@ -1981,8 +1974,208 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1210,
+        "x": 1350,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8f017c50bed20ace",
+        "type": "file in",
+        "z": "f1a6eb547e4bcb42",
+        "name": "kleurbestand",
+        "filename": "C:\\Users\\absal\\Downloads\\mondriaanpng.png",
+        "filenameType": "str",
+        "format": "",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 450,
+        "y": 440,
+        "wires": [
+            [
+                "6dae946953aa6368",
+                "85793dda7422bf2d",
+                "28953f4618d636cb",
+                "e1e898b3f19f129e"
+            ]
+        ]
+    },
+    {
+        "id": "70631404c1ef3b31",
+        "type": "ui_button",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "group": "2bc6338243671f4a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "button",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 230,
+        "y": 440,
+        "wires": [
+            [
+                "8f017c50bed20ace"
+            ]
+        ]
+    },
+    {
+        "id": "6dae946953aa6368",
+        "type": "image viewer",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "width": 160,
+        "data": "payload",
+        "dataType": "msg",
+        "active": true,
+        "x": 650,
         "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "85793dda7422bf2d",
+        "type": "image-info",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "x": 670,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "28953f4618d636cb",
+        "type": "debug",
+        "z": "f1a6eb547e4bcb42",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "e1e898b3f19f129e",
+        "type": "jimp-image",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "data": "payload",
+        "dataType": "msg",
+        "ret": "buf",
+        "parameter1": "330",
+        "parameter1Type": "num",
+        "parameter2": "400",
+        "parameter2Type": "num",
+        "parameter3": "100",
+        "parameter3Type": "num",
+        "parameter4": "100",
+        "parameter4Type": "num",
+        "parameter5": "",
+        "parameter5Type": "msg",
+        "parameter6": "",
+        "parameter6Type": "msg",
+        "parameter7": "",
+        "parameter7Type": "msg",
+        "parameter8": "",
+        "parameter8Type": "msg",
+        "sendProperty": "payload",
+        "sendPropertyType": "msg",
+        "parameterCount": 4,
+        "jimpFunction": "crop",
+        "selectedJimpFunction": {
+            "name": "crop",
+            "fn": "crop",
+            "description": "crop to the given region",
+            "parameters": [
+                {
+                    "name": "x",
+                    "type": "num",
+                    "required": true,
+                    "hint": "the x coordinate to crop form"
+                },
+                {
+                    "name": "y",
+                    "type": "num",
+                    "required": true,
+                    "hint": "the y coordinate to crop form"
+                },
+                {
+                    "name": "w",
+                    "type": "num",
+                    "required": true,
+                    "hint": "the width of the crop region"
+                },
+                {
+                    "name": "h",
+                    "type": "num",
+                    "required": true,
+                    "hint": "the height of the crop region"
+                }
+            ]
+        },
+        "x": 650,
+        "y": 500,
+        "wires": [
+            [
+                "634b97d92a815746",
+                "50015f413d17c41e",
+                "4d2a1ad2cc374c76"
+            ]
+        ]
+    },
+    {
+        "id": "634b97d92a815746",
+        "type": "image viewer",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "width": 160,
+        "data": "payload",
+        "dataType": "msg",
+        "active": true,
+        "x": 890,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "50015f413d17c41e",
+        "type": "image-info",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "x": 910,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4d2a1ad2cc374c76",
+        "type": "image-average",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "source": "",
+        "x": 920,
+        "y": 580,
         "wires": [
             []
         ]
