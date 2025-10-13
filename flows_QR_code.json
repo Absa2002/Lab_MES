@@ -151,8 +151,8 @@
             "b9e4918bce729b62",
             "628f47b03ab630b2"
         ],
-        "x": 1054,
-        "y": 79,
+        "x": 34,
+        "y": 19,
         "w": 412,
         "h": 202
     },
@@ -1828,8 +1828,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1140,
-        "y": 180,
+        "x": 120,
+        "y": 120,
         "wires": [
             [
                 "b9e4918bce729b62"
@@ -1861,8 +1861,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1140,
-        "y": 240,
+        "x": 120,
+        "y": 180,
         "wires": [
             [
                 "628f47b03ab630b2"
@@ -1894,8 +1894,8 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 1140,
-        "y": 120,
+        "x": 120,
+        "y": 60,
         "wires": [
             [
                 "c3f1effadc05c9b7"
@@ -1922,8 +1922,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1350,
-        "y": 120,
+        "x": 330,
+        "y": 60,
         "wires": [
             []
         ]
@@ -1948,8 +1948,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1350,
-        "y": 180,
+        "x": 330,
+        "y": 120,
         "wires": [
             []
         ]
@@ -1974,8 +1974,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 1350,
-        "y": 240,
+        "x": 330,
+        "y": 180,
         "wires": [
             []
         ]
@@ -1992,13 +1992,11 @@
         "sendError": false,
         "encoding": "none",
         "allProps": false,
-        "x": 450,
-        "y": 440,
+        "x": 330,
+        "y": 280,
         "wires": [
             [
                 "6dae946953aa6368",
-                "85793dda7422bf2d",
-                "28953f4618d636cb",
                 "e1e898b3f19f129e"
             ]
         ]
@@ -2023,8 +2021,8 @@
         "payloadType": "str",
         "topic": "topic",
         "topicType": "msg",
-        "x": 230,
-        "y": 440,
+        "x": 110,
+        "y": 280,
         "wires": [
             [
                 "8f017c50bed20ace"
@@ -2040,38 +2038,11 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 650,
+        "x": 550,
         "y": 340,
         "wires": [
             []
         ]
-    },
-    {
-        "id": "85793dda7422bf2d",
-        "type": "image-info",
-        "z": "f1a6eb547e4bcb42",
-        "name": "",
-        "x": 670,
-        "y": 240,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "28953f4618d636cb",
-        "type": "debug",
-        "z": "f1a6eb547e4bcb42",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 660,
-        "y": 300,
-        "wires": []
     },
     {
         "id": "e1e898b3f19f129e",
@@ -2132,8 +2103,8 @@
                 }
             ]
         },
-        "x": 650,
-        "y": 500,
+        "x": 550,
+        "y": 280,
         "wires": [
             [
                 "634b97d92a815746",
@@ -2151,8 +2122,8 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 890,
-        "y": 660,
+        "x": 750,
+        "y": 340,
         "wires": [
             []
         ]
@@ -2162,8 +2133,8 @@
         "type": "image-info",
         "z": "f1a6eb547e4bcb42",
         "name": "",
-        "x": 910,
-        "y": 500,
+        "x": 770,
+        "y": 220,
         "wires": [
             []
         ]
@@ -2172,12 +2143,46 @@
         "id": "4d2a1ad2cc374c76",
         "type": "image-average",
         "z": "f1a6eb547e4bcb42",
-        "name": "",
+        "name": "MATH_gemiddelde rgb waarde",
         "source": "",
-        "x": 920,
-        "y": 580,
+        "x": 830,
+        "y": 280,
         "wires": [
-            []
+            [
+                "4687943a25119608"
+            ]
         ]
+    },
+    {
+        "id": "4687943a25119608",
+        "type": "color-convert",
+        "z": "f1a6eb547e4bcb42",
+        "input": "rgb",
+        "output": "hsv",
+        "outputType": "object",
+        "scaleInput": false,
+        "x": 1090,
+        "y": 280,
+        "wires": [
+            [
+                "fbc4b3c729d0b3bf"
+            ]
+        ]
+    },
+    {
+        "id": "fbc4b3c729d0b3bf",
+        "type": "debug",
+        "z": "f1a6eb547e4bcb42",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1300,
+        "y": 280,
+        "wires": []
     }
 ]
