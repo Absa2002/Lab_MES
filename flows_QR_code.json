@@ -381,7 +381,7 @@
         "tab": "17944b11d0c8a388",
         "order": 2,
         "disp": true,
-        "width": 6,
+        "width": "12",
         "collapse": false,
         "className": ""
     },
@@ -1809,7 +1809,7 @@
         "z": "f1a6eb547e4bcb42",
         "g": "affa59a94a91fc1b",
         "name": "",
-        "label": "colour 2",
+        "label": "kleur2",
         "group": "4f3f73fa671415ce",
         "format": "hsv",
         "outformat": "object",
@@ -1828,7 +1828,7 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 120,
+        "x": 110,
         "y": 120,
         "wires": [
             [
@@ -1842,7 +1842,7 @@
         "z": "f1a6eb547e4bcb42",
         "g": "affa59a94a91fc1b",
         "name": "",
-        "label": "colour 3",
+        "label": "kleur3",
         "group": "4f3f73fa671415ce",
         "format": "hsv",
         "outformat": "object",
@@ -1861,7 +1861,7 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 120,
+        "x": 110,
         "y": 180,
         "wires": [
             [
@@ -1875,7 +1875,7 @@
         "z": "f1a6eb547e4bcb42",
         "g": "affa59a94a91fc1b",
         "name": "",
-        "label": "colour 1",
+        "label": "kleur1",
         "group": "4f3f73fa671415ce",
         "format": "hsv",
         "outformat": "object",
@@ -1894,7 +1894,7 @@
         "topic": "topic",
         "topicType": "msg",
         "className": "",
-        "x": 120,
+        "x": 110,
         "y": 60,
         "wires": [
             [
@@ -2161,28 +2161,175 @@
         "output": "hsv",
         "outputType": "object",
         "scaleInput": false,
-        "x": 1090,
+        "x": 1070,
         "y": 280,
         "wires": [
             [
-                "fbc4b3c729d0b3bf"
+                "9afcf2a7c4a78114",
+                "bcb683e9479d9d95"
             ]
         ]
     },
     {
-        "id": "fbc4b3c729d0b3bf",
-        "type": "debug",
+        "id": "9afcf2a7c4a78114",
+        "type": "change",
         "z": "f1a6eb547e4bcb42",
-        "name": "debug 4",
-        "active": true,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "false",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 1300,
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "kleur_unknown",
+                "pt": "flow",
+                "to": "payload.hue",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1330,
         "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bcb683e9479d9d95",
+        "type": "ui_text",
+        "z": "f1a6eb547e4bcb42",
+        "group": "2bc6338243671f4a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "unknown kleur",
+        "format": "{{msg.payload.hue}}",
+        "layout": "col-center",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1300,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "16dc9fa32a068001",
+        "type": "ui_slider",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "label": "kleurmarge",
+        "tooltip": "",
+        "group": "2bc6338243671f4a",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "2",
+        "max": "15",
+        "step": 1,
+        "className": "",
+        "x": 1070,
+        "y": 420,
+        "wires": [
+            [
+                "13927dfb474aa7c0"
+            ]
+        ]
+    },
+    {
+        "id": "13927dfb474aa7c0",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "kleurmarge_h",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1300,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "36cbdbc8ba8b83af",
+        "type": "function",
+        "z": "f1a6eb547e4bcb42",
+        "name": "detectie aanwezigheid kleur",
+        "func": "let kleur1 = flow.get(\"colour1_h\");\nlet kleur2 = flow.get(\"colour2_h\");\nlet kleur3 = flow.get(\"colour3_h\");\nlet kleur_onbekend = flow.get(\"kleur_unknown\");\nlet kleurmarge = flow.get(\"kleurmarge_h\");\n\nfunction isHueWithinRange(referenceHue, unknownHue, tolerance) {\n    const ref = ((referenceHue % 360) + 360) % 360;\n    const val = ((unknownHue % 360) + 360) % 360;\n    const diff = Math.abs(((val - ref + 540) % 360) - 180); // compacte, juiste formule\n    return diff <= tolerance;\n}\n\n// maak eerst lege tabel\nmsg.payload [] ;\n// eerste element in de array wordt het resultaat\nmsg.payload [0]= {\n    kleur1: isHueWithinRange(kleur1, kleur_onbekend, kleurmarge),\n    kleur2: isHueWithinRange(kleur2, kleur_onbekend, kleurmarge),\n    kleur3: isHueWithinRange(kleur3, kleur_onbekend, kleurmarge)\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 4,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 580,
+        "wires": [
+            [
+                "a9297650a6d3482e"
+            ]
+        ]
+    },
+    {
+        "id": "f92c1830107bf6a5",
+        "type": "ui_button",
+        "z": "f1a6eb547e4bcb42",
+        "name": "",
+        "group": "2bc6338243671f4a",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "controle kleur",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 860,
+        "y": 580,
+        "wires": [
+            [
+                "36cbdbc8ba8b83af"
+            ]
+        ]
+    },
+    {
+        "id": "a9297650a6d3482e",
+        "type": "ui_table",
+        "z": "f1a6eb547e4bcb42",
+        "group": "2bc6338243671f4a",
+        "name": "",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "columns": [],
+        "outputs": 0,
+        "cts": false,
+        "x": 1390,
+        "y": 580,
         "wires": []
     }
 ]
