@@ -111,29 +111,6 @@
         "h": 568
     },
     {
-        "id": "1fd7f59a466362d2",
-        "type": "group",
-        "z": "0b36780804584ba3",
-        "g": "e50d27abeca9dfca",
-        "name": "QR-Code maker",
-        "style": {
-            "stroke": "#0070c0",
-            "fill": "#bfdbef",
-            "label": true
-        },
-        "nodes": [
-            "06f1c599251f2ef2",
-            "1410d0be8b9bd6fd",
-            "7822e4fbd4ae8d04",
-            "d819ab1452cb8d87",
-            "eb3989b098f1bf3f"
-        ],
-        "x": 74,
-        "y": 919,
-        "w": 1032,
-        "h": 82
-    },
-    {
         "id": "affa59a94a91fc1b",
         "type": "group",
         "z": "f1a6eb547e4bcb42",
@@ -155,6 +132,29 @@
         "y": 19,
         "w": 412,
         "h": 202
+    },
+    {
+        "id": "1fd7f59a466362d2",
+        "type": "group",
+        "z": "0b36780804584ba3",
+        "g": "e50d27abeca9dfca",
+        "name": "QR-Code maker",
+        "style": {
+            "stroke": "#0070c0",
+            "fill": "#bfdbef",
+            "label": true
+        },
+        "nodes": [
+            "06f1c599251f2ef2",
+            "1410d0be8b9bd6fd",
+            "7822e4fbd4ae8d04",
+            "d819ab1452cb8d87",
+            "eb3989b098f1bf3f"
+        ],
+        "x": 74,
+        "y": 919,
+        "w": 1032,
+        "h": 82
     },
     {
         "id": "1b06707d13895f86",
@@ -2273,10 +2273,10 @@
         "type": "function",
         "z": "f1a6eb547e4bcb42",
         "name": "detectie aanwezigheid kleur",
-        "func": "let kleur1 = flow.get(\"colour1_h\");\nlet kleur2 = flow.get(\"colour2_h\");\nlet kleur3 = flow.get(\"colour3_h\");\nlet kleur_onbekend = flow.get(\"kleur_unknown\");\nlet kleurmarge = flow.get(\"kleurmarge_h\");\n\nfunction isHueWithinRange(referenceHue, unknownHue, tolerance) {\n    const ref = ((referenceHue % 360) + 360) % 360;\n    const val = ((unknownHue % 360) + 360) % 360;\n    const diff = Math.abs(((val - ref + 540) % 360) - 180); // compacte, juiste formule\n    return diff <= tolerance;\n}\n\n// maak eerst lege tabel\nmsg.payload [] ;\n// eerste element in de array wordt het resultaat\nmsg.payload [0]= {\n    kleur1: isHueWithinRange(kleur1, kleur_onbekend, kleurmarge),\n    kleur2: isHueWithinRange(kleur2, kleur_onbekend, kleurmarge),\n    kleur3: isHueWithinRange(kleur3, kleur_onbekend, kleurmarge)\n};\n\nreturn msg;\n",
+        "func": "let kleur1 = flow.get(\"colour1_h\");\nlet kleur2 = flow.get(\"colour2_h\");\nlet kleur3 = flow.get(\"colour3_h\");\nlet kleur_onbekend = flow.get(\"kleur_unknown\");\nlet kleurmarge = flow.get(\"kleurmarge_h\");\n\nfunction isHueWithinRange(referenceHue, unknownHue, tolerance) {\n    const ref = ((referenceHue % 360) + 360) % 360;\n    const val = ((unknownHue % 360) + 360) % 360;\n    const diff = Math.abs(((val - ref + 540) % 360) - 180); // compacte, juiste formule\n    return diff <= tolerance;\n}\n\n// maak eerst lege tabel\nmsg.payload = [];\n// eerste element in de array wordt het resultaat\nmsg.payload [0]= {\n    kleur1: isHueWithinRange(kleur1, kleur_onbekend, kleurmarge),\n    kleur2: isHueWithinRange(kleur2, kleur_onbekend, kleurmarge),\n    kleur3: isHueWithinRange(kleur3, kleur_onbekend, kleurmarge)\n};\n\nreturn msg;\n",
         "outputs": 1,
         "timeout": 0,
-        "noerr": 4,
+        "noerr": 0,
         "initialize": "",
         "finalize": "",
         "libs": [],
