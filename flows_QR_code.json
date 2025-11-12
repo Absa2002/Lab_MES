@@ -220,12 +220,22 @@
             "13927dfb474aa7c0",
             "36cbdbc8ba8b83af",
             "f92c1830107bf6a5",
-            "a9297650a6d3482e"
+            "a9297650a6d3482e",
+            "f8e9a10aa38e44de",
+            "ec7ed2670e7a8194",
+            "c7646b693b4e30a3",
+            "b364474f6aefb471",
+            "84f75ad1c23bdfb1",
+            "ae9dddf16e7b64f5",
+            "5dc54c1276c0d98e",
+            "991c26ad75dc2f4e",
+            "81a892928acd4748",
+            "c7be160863b6bbe9"
         ],
         "x": 34,
-        "y": 299,
+        "y": 259,
         "w": 1432,
-        "h": 442
+        "h": 682
     },
     {
         "id": "1fd7f59a466362d2",
@@ -471,7 +481,7 @@
     {
         "id": "2bc6338243671f4a",
         "type": "ui_group",
-        "name": "file selection",
+        "name": "crop image",
         "tab": "17944b11d0c8a388",
         "order": 2,
         "disp": true,
@@ -521,6 +531,17 @@
                 "S7_Name": "test"
             }
         ]
+    },
+    {
+        "id": "b1971460762e8bdd",
+        "type": "ui_group",
+        "name": "crop image",
+        "tab": "17944b11d0c8a388",
+        "order": 3,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
     },
     {
         "id": "2cd2323dbff9d788",
@@ -2151,8 +2172,8 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 550,
-        "y": 460,
+        "x": 570,
+        "y": 500,
         "wires": [
             []
         ]
@@ -2166,14 +2187,14 @@
         "data": "payload",
         "dataType": "msg",
         "ret": "buf",
-        "parameter1": "330",
-        "parameter1Type": "num",
-        "parameter2": "400",
-        "parameter2Type": "num",
-        "parameter3": "100",
-        "parameter3Type": "num",
-        "parameter4": "100",
-        "parameter4Type": "num",
+        "parameter1": "crop_x",
+        "parameter1Type": "flow",
+        "parameter2": "crop_y",
+        "parameter2Type": "flow",
+        "parameter3": "crop_w",
+        "parameter3Type": "flow",
+        "parameter4": "crop_h",
+        "parameter4Type": "flow",
         "parameter5": "",
         "parameter5Type": "msg",
         "parameter6": "",
@@ -2223,7 +2244,8 @@
             [
                 "634b97d92a815746",
                 "50015f413d17c41e",
-                "4d2a1ad2cc374c76"
+                "4d2a1ad2cc374c76",
+                "81a892928acd4748"
             ]
         ]
     },
@@ -2237,8 +2259,8 @@
         "data": "payload",
         "dataType": "msg",
         "active": true,
-        "x": 750,
-        "y": 460,
+        "x": 810,
+        "y": 520,
         "wires": [
             []
         ]
@@ -2250,7 +2272,7 @@
         "g": "df141cf6fdac227a",
         "name": "",
         "x": 770,
-        "y": 340,
+        "y": 300,
         "wires": [
             []
         ]
@@ -2263,7 +2285,7 @@
         "name": "MATH_gemiddelde rgb waarde",
         "source": "",
         "x": 830,
-        "y": 400,
+        "y": 380,
         "wires": [
             [
                 "4687943a25119608"
@@ -2279,8 +2301,8 @@
         "output": "hsv",
         "outputType": "object",
         "scaleInput": false,
-        "x": 1070,
-        "y": 400,
+        "x": 1050,
+        "y": 380,
         "wires": [
             [
                 "9afcf2a7c4a78114",
@@ -2309,7 +2331,7 @@
         "to": "",
         "reg": false,
         "x": 1330,
-        "y": 400,
+        "y": 420,
         "wires": [
             []
         ]
@@ -2333,7 +2355,7 @@
         "fontSize": 16,
         "color": "#000000",
         "x": 1300,
-        "y": 360,
+        "y": 340,
         "wires": []
     },
     {
@@ -2357,7 +2379,7 @@
         "step": 1,
         "className": "",
         "x": 150,
-        "y": 600,
+        "y": 840,
         "wires": [
             [
                 "13927dfb474aa7c0"
@@ -2384,8 +2406,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 380,
-        "y": 600,
+        "x": 420,
+        "y": 840,
         "wires": [
             []
         ]
@@ -2403,8 +2425,8 @@
         "initialize": "",
         "finalize": "",
         "libs": [],
-        "x": 420,
-        "y": 700,
+        "x": 440,
+        "y": 900,
         "wires": [
             [
                 "a9297650a6d3482e"
@@ -2433,7 +2455,7 @@
         "topic": "topic",
         "topicType": "msg",
         "x": 160,
-        "y": 700,
+        "y": 900,
         "wires": [
             [
                 "36cbdbc8ba8b83af"
@@ -2453,9 +2475,257 @@
         "columns": [],
         "outputs": 0,
         "cts": false,
-        "x": 690,
-        "y": 700,
+        "x": 670,
+        "y": 900,
         "wires": []
+    },
+    {
+        "id": "f8e9a10aa38e44de",
+        "type": "ui_slider",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "crop_x slider",
+        "label": "Crop X",
+        "tooltip": "",
+        "group": "b1971460762e8bdd",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "crop_x",
+        "topicType": "str",
+        "min": "0",
+        "max": "800",
+        "step": 10,
+        "className": "",
+        "x": 150,
+        "y": 600,
+        "wires": [
+            [
+                "ec7ed2670e7a8194"
+            ]
+        ]
+    },
+    {
+        "id": "ec7ed2670e7a8194",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "set crop_x",
+        "rules": [
+            {
+                "t": "set",
+                "p": "crop_x",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 400,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c7646b693b4e30a3",
+        "type": "ui_slider",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "crop_y slider",
+        "label": "Crop Y",
+        "tooltip": "",
+        "group": "b1971460762e8bdd",
+        "order": 11,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "crop_y",
+        "topicType": "str",
+        "min": "0",
+        "max": "800",
+        "step": 10,
+        "className": "",
+        "x": 150,
+        "y": 660,
+        "wires": [
+            [
+                "b364474f6aefb471"
+            ]
+        ]
+    },
+    {
+        "id": "b364474f6aefb471",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "set crop_y",
+        "rules": [
+            {
+                "t": "set",
+                "p": "crop_y",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 400,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "84f75ad1c23bdfb1",
+        "type": "ui_slider",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "crop_w slider",
+        "label": "Crop Width",
+        "tooltip": "",
+        "group": "b1971460762e8bdd",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "crop_w",
+        "topicType": "str",
+        "min": "50",
+        "max": "1000",
+        "step": 10,
+        "className": "",
+        "x": 150,
+        "y": 720,
+        "wires": [
+            [
+                "ae9dddf16e7b64f5"
+            ]
+        ]
+    },
+    {
+        "id": "ae9dddf16e7b64f5",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "set crop_w",
+        "rules": [
+            {
+                "t": "set",
+                "p": "crop_w",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 400,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5dc54c1276c0d98e",
+        "type": "ui_slider",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "crop_h slider",
+        "label": "Crop Height",
+        "tooltip": "",
+        "group": "b1971460762e8bdd",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "crop_h",
+        "topicType": "str",
+        "min": "50",
+        "max": "1000",
+        "step": 10,
+        "className": "",
+        "x": 150,
+        "y": 780,
+        "wires": [
+            [
+                "991c26ad75dc2f4e"
+            ]
+        ]
+    },
+    {
+        "id": "991c26ad75dc2f4e",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "set crop_h",
+        "rules": [
+            {
+                "t": "set",
+                "p": "crop_h",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "x": 400,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "81a892928acd4748",
+        "type": "change",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "mimetype",
+                "pt": "msg",
+                "to": "image/png",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 850,
+        "y": 460,
+        "wires": [
+            [
+                "c7be160863b6bbe9"
+            ]
+        ]
+    },
+    {
+        "id": "c7be160863b6bbe9",
+        "type": "ui_media",
+        "z": "f1a6eb547e4bcb42",
+        "g": "df141cf6fdac227a",
+        "group": "b1971460762e8bdd",
+        "name": "",
+        "width": 0,
+        "height": 0,
+        "order": 9,
+        "category": "",
+        "file": "",
+        "layout": "adjust",
+        "showcontrols": true,
+        "loop": true,
+        "onstart": false,
+        "scope": "local",
+        "tooltip": "",
+        "x": 1090,
+        "y": 460,
+        "wires": [
+            []
+        ]
     },
     {
         "id": "ab4d5c16ed3dbcc4",
